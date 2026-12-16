@@ -81,6 +81,8 @@ export function ExternalPersonEditor({
         {(
           [
             ["name", "ФИО"],
+            ["degree", "Учёная степень"],
+            ["rank", "Учёное звание"],
             ["organization", "Организация"],
             ["inn", "ИНН организации"],
             ["position", "Должность"],

@@ -77,6 +77,11 @@ function savePeople(string $category,array $body): array
             $person=$body['person']??[];if(!is_array($person))throw new ApiError(422,'VALIDATION','Неверные сведения участника.');
             $values=['sm_outer'=>$old?$old['sm_outer']:'t'];foreach(['name'=>'sm_name','organization'=>'organization','position'=>'sm_position','email'=>'email'] as $key=>$column)$values[$column]=requiredText($person,$key,$key==='name');
             $inn=requiredText($person,'inn')?:null;
+            if($category==='external'){
+                foreach(['degree'=>'academic_degree','rank'=>'academic_rank'] as $key=>$column){
+                    if(array_key_exists($key,$person))$values[$column]=trim(requiredText($person,$key)??'');
+                }
+            }
             if($inn!==null&&!preg_match('/^\d{10}(?:\d{2})?$/D',$inn))throw new ApiError(422,'VALIDATION','ИНН должен содержать 10 или 12 цифр.');
             $values['organization_inn']=$inn;
             $phone=requiredText($person,'phone')?:null;

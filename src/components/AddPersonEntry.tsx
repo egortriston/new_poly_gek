@@ -149,6 +149,8 @@ export function AddPersonEntry({
           <>
           {Object.entries({
             name: "ФИО",
+            degree: "Учёная степень",
+            rank: "Учёное звание",
             organization: "Организация",
             inn: "ИНН организации",
             position: "Должность",

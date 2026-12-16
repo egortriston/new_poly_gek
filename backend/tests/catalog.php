@@ -96,6 +96,11 @@ check($academicSaved['values']['academicDegree']==='кандидат наук' &
 check($academicSaved['values']['educationDiploma']==='АБ 12345' && $academicSaved['values']['educationDiplomaDate']==='2023-02-17','Combined diploma and date must persist');
 $memberSaved=rows('SELECT * FROM sec_member WHERE sm_id=$1',[$external])[0];
 check($memberSaved['sm_name']==='Тестовый Внешний' && $memberSaved['organization']==='Новая организация','Chairman saves linked participant fields but cannot change name');
+savePeople('external',['id'=>$external,'version'=>version($memberSaved),'person'=>[
+    ...personFromMember($memberSaved),'degree'=>'доктор наук','rank'=>'профессор',
+]]);
+$linked=cardRow('chairmen',$chair)['values'];
+check($linked['academicDegree']==='доктор наук' && $linked['academicRank']==='профессор' && $linked['academicTitle']==='Почётный профессор','External edits must update linked chairman and preserve academic title');
 $new=$academicSaved;
 expectError('STALE_RECORD',fn()=>savePeople('chairmen',$old));
 expectError('INVALID_REFERENCE',fn()=>savePeople('chairmen',[...$new,'schoolIds'=>['99999']]));
